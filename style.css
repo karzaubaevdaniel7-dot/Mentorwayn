@@ -1,0 +1,293 @@
+:root { /*создаем пременные, переменые это-ячейка сохранения информации*/
+  --bg: #f3f6fb;/*перменная светло-серого цвета*/
+  --card: #ffffff;/*переменная белого цвета*/
+  --ink: #14213d;/*переменная темно синего цвета*/
+  --muted: #55627d;/*пременная серого цвета*/
+  --accent: #2f5bff;/*пременная синего цвета*/
+  --accent-ink: #ffffff;/*пременная белого*/
+  --sun: #ffc93c;/*пременная желтого цвета*/
+  --line: #d9e0ee;/*пременная слегка светло серого*/
+  --head: "Unbounded", "Arial Black", sans-serif;/*пременная шрифта текста*/
+  --body: "Onest", system-ui, sans-serif;/*пременная друго шрифта текста*/
+}
+
+* { /* работа на весь сайт*/
+    box-sizing: border-box;
+}
+
+body { /*стилизовка всего текста сайта*/
+    margin: 0; /* наружние отступы*/
+    background: var(--bg);/* цвет заднего фона*/
+    color: var(--ink);/*цвет текста*/
+    font-family: var(--body);/* шрифт текста*/
+    font-size: 17px;/*размер текста*/
+    line-height: 1.6;/*растояние между строк*/
+}
+
+h1, h2, h3 { /* главный текста сайта*/
+    font-family: var(--head);/*шрифт текста*/
+    line-height: 1.2;/*растояние между строк*/
+    margin: 0;/*наружний отступ*/
+}
+
+a { /* перходник на главную страницу*/
+    color: inherit;/*цвет текста того тега в котором он находиться*/
+}
+
+/* шапка */
+.wrap { /*граници шапки*/
+    max-width: 960px;/*максимальная ширина*/
+    margin: 0 auto; /*наружний отступ*/
+    padding: 0 20px; /*внутрений отступ*/
+}
+.wrap h2{
+    margin: 20px;
+}
+
+header { /*самый верх сайта*/
+    padding: 20px 0; /*внутрений отступ*/
+}
+
+header .wrap { /**/
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo { /*название сайта*/
+    font-family: var(--head);/*шрифт*/
+    font-weight: 700;/*ширина шрифта*/
+    text-decoration: none;/*некаких декораций текста*/
+}
+
+.logo span {  /*разделение текста по цвета*/
+    color: var(--accent);/*цвет второй части текста*/
+}
+
+nav a {  /*стилизовка навигационной панели*/
+    margin-left: 20px;/* наружний отступ слева*/
+    text-decoration: none;/*усутстивие декораций*/
+    color: var(--muted);/*цвет текста*/
+}
+
+nav a:hover { /*стилизовка всех тегов a разом*/
+    color: var(--ink);/*цвет текста*/
+}
+
+/* главный экран */
+.obl { /*часть в катору ведет перходник*/
+    padding: 56px 0 72px;/*внутрений отступ*/
+}
+
+.obl2 { /* текст из части в которую ведет переходник*/
+    max-width: 960px; /*максимальная ширина*/
+    margin: 0 auto;/*наружний отступ*/
+    padding: 0 20px;/*внутрений отступ*/
+    text-align: left;/*текст сдвинут влево*/
+}
+
+.obl h1 { /*стилизовка h1 из главной части*/
+    font-size: clamp(30px, 6vw, 56px);/*размер текста для разный размеров экрана*/
+    font-weight: 700;/*ширина шрифта*/
+    max-width: 14em;/* максимальная ширина*/
+}
+
+.obl p { /*стилизовка p из главной части*/
+    max-width: 34em;/* максимальная ширина*/
+    color: var(--muted); /*цвет текста*/
+    font-size: 19px; /*размер текста*/
+    margin: 20px 0 32px; /*наружний отступ*/
+}
+
+.button { /*кнопка переходник*/
+    display: inline-block; /* без здвига*/
+    background: var(--accent); /*задний фон*/
+    color: var(--accent-ink); /*цвет текста*/
+    padding: 14px 26px;/*цвеи текста*/
+    border-radius: 10px;/*обводка главной информации*/
+    font-weight: 600;/*ширина текста*/
+    text-decoration: none;/*уборка декораций*/
+}
+
+.button:hover { /*кнопка*/
+    filter: brightness(1.1);/*осветление при навидении*/
+}
+
+/* как это работает */
+.head {/*информация и возможности сайта*/
+    padding: 56px 0;/*внутрений отступ*/
+}
+
+.head_d {/*весь текст*/
+    max-width: 960px;/*максимальная ширина*/
+    margin: 0 auto;/*внешний отступ*/
+    padding: 0 20px;/*внутрений оступ*/
+}
+
+.htw {/*текст заголовка*/
+    font-size: clamp(24px, 4vw, 34px);/* подгон под разные устройства*/
+    margin-bottom: 32px;/*внешний отступ снизу*/
+}
+
+.osn { /*класс списка*/
+    list-style: none;/*уборка нумерации*/
+    margin: 0;/*внешний отступ*/
+    padding: 0;/*внутрений отступ*/
+    display: grid;/*столбик из текста*/
+    gap: 16px;/*растояниие между строк*/
+    counter-reset: step;/*начало счета*/
+}
+
+.kdhd {/*предложение помощи*/
+    background: var(--card);/*цвет текста*/
+    border: 1px solid var(--line);/*граници*/
+    border-radius: 14px;/*размер граници*/
+    padding: 20px 22px 20px 78px;/*внутрений отступ*/
+    position: relative;/*позиция*/
+}
+
+.kdhd::before {
+    content: counter(step);
+    counter-increment: step;
+    position: absolute;/*позиция  неизменная*/
+    left: 20px;/*отступ слева*/
+    top: 18px;/*отступ сверху*/
+    width: 40px;/*ширина*/
+    height: 40px;/*высота*/
+    background: var(--sun);/*цвет фона*/
+    color: var(--ink);/*цвет текста*/
+    border-radius: 50%;/*радиус границ*/
+    display: grid;/*столбик из текста*/
+    place-items: center;
+    font-family: var(--head);/*шрифт*/
+    font-weight: 700;/*ширина текста*/
+}
+
+.kdhd h3 {/*инструкция*/
+    font-size: 17px;/*размер букв*/
+    margin-bottom: 4px;/*внешний отступ*/
+}
+
+.kdhd p {/*описание направления*/
+    margin: 0;/*внешний отступ*/
+    color: var(--muted);/*цвет текста*/
+}
+.mentors{/*наставники*/
+    display: grid;/*выставление в ряд*/
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));/*размещяет в одну строку*/
+    gap: 16px;/*растояние между строк*/
+}
+.mentor{/*наставник*/
+    background: var(--card);/*задний фон*/
+    border: 1px solid var(--line);/*обводка*/
+    border-radius: 14px;/*радиус обводки*/
+    padding: 22px;/*внешний отступ*/
+}
+.mentor small{/*мелкий текст*/
+    color: var(--accent);/*текст текста*/
+}
+.mentor b{/*имя наставника*/
+    display: block;/*не здвигаемое*/
+}
+.cta{/*третья секция*/
+    text-align: center;/*сдвиг текста в середину*/
+    padding: 72px 0;/*внешний отступ*/
+    font-size: 20px;/*размер текста*/
+}
+.cta p{/*обьясниение*/
+    color: var(--muted);/*цвет текста*/
+    margin: 24px;/*внутрений отступ*/
+    font-size: 15px;/*размер текста*/
+}
+.cta button{/*кнопка*/
+     display: inline-block;/*нездвигаемо*/
+    background: var(--accent);/*задний фон*/
+    color: var(--accent-ink);/*цвет текста*/
+    padding: 14px 26px;/*внешний отступ*/
+    border-radius: 10px;/*рамер обводки*/
+    font-weight: 600;/*ширина текста*/
+    text-decoration: none;/*без декораций*/
+    font-size: 15px;/*рамер текса*/
+}
+.cta a{/*текст кнопки*/
+    color: var(--accent-ink);/*цвет текста*/
+    font-size: 15px;/*размер текста*/
+}
+footer{/*ноги сайта*/
+    padding: 28px 0;/*внешниий отступ*/
+    color: var(--muted);/*цвет текста*/
+    font-size: 14px;/*размер текста*/
+    border-top: 1px solid var(--line);/*обводка свеху*/
+}
+
+
+.kdhd select {
+    width: 100%;
+    padding: 13px 14px;
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: var(--body);
+    font-size: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+}
+
+.kdhd select:focus {
+    border-color: var(--accent);
+}
+#join .head_d {
+    border-radius: 20px;
+    padding: 28px;
+}
+
+
+.kdhd3::before{
+    content: counter(step);
+    counter-increment: step;
+    position: absolute;
+    left: 20px;
+    top: 18px;
+    width: 40px;
+    height: 40px;
+    background: var(--sun);
+    color: var(--ink);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--head);
+    font-weight: 700;
+}
+.kdhd3{
+    box-sizing: border-box;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px 20px 78px;
+    position: relative;
+}
+.kdhd3 input, .kdhd select {
+    width: 100%;
+    padding: 13px 14px;
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: var(--body);
+    font-size: 16px;
+    background: var(--bg);
+    color: var(--ink);
+    outline: none;
+}
+
+
+
+
+
+
+/* для телефона */
+@media (max-width: 560px) {/*максимальная ширина*/
+    nav a:not(:last-child) {
+        display: none;
+    }
+}
